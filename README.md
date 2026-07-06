@@ -60,6 +60,12 @@ Built on LangGraph subgraphs with real MCP integrations, RAG-grounded reasoning,
 
 ![Redline Architecture](architecture_diagram.svg)
 
+## Live Demo
+
+**Deployed:** https://redlinemarketing.onrender.com  
+**Demo video:** https://youtu.be/oP9lLqvpeQY
+**Portfolio repo:** https://github.com/Fatima0923/Redline-Agentic-Agency
+
 ## Key Technical Decisions
 
 ### Why LangGraph over CrewAI
