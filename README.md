@@ -1,7 +1,5 @@
 # Redline — Agentic Creative Ad Agency
 
-**Random Rhythm · Agentic AI Bootcamp Capstone · July 2026**
-
 A production-grade, multi-agent creative advertising system where AI agents replace traditional agency departments. Human Creative Director remains the final approval gate.
 
 ---
@@ -163,104 +161,6 @@ docker run -p 8000:8000 --env-file .env redline
 
 ---
 
-## Supabase Schema
-
-Run these in Supabase SQL Editor before first use:
-
-```sql
--- Enable vector extension
-create extension if not exists vector;
-
--- Clients
-create table public.clients (
-    client_id text primary key,
-    display_name text not null,
-    niche text,
-    content_pillars jsonb default '[]',
-    competitors jsonb default '[]',
-    platforms jsonb default '{}',
-    brand_voice jsonb default '{}',
-    concept_brief jsonb default '{}',
-    status text default 'active',
-    created_at timestamptz default now()
-);
-
--- Document knowledge base
-create table public.client_documents (
-    id bigint generated always as identity primary key,
-    client_id text references public.clients(client_id),
-    doc_type text not null,
-    source_filename text,
-    chunk_text text not null,
-    chunk_index int not null,
-    embedding vector(1536),
-    created_at timestamptz default now()
-);
-create index on public.client_documents using hnsw (embedding vector_cosine_ops);
-
--- Content run history
-create table public.content_items (
-    id bigint generated always as identity primary key,
-    client_id text,
-    thread_id text,
-    status text,
-    strategy jsonb,
-    draft jsonb,
-    critique jsonb,
-    critique_score float,
-    revision_count int default 0,
-    created_at timestamptz default now()
-);
-
--- Pipeline run state
-create table public.pipeline_runs (
-    thread_id text primary key,
-    client_id text,
-    status text default 'running',
-    completed_nodes jsonb default '[]',
-    current_node text,
-    interrupt_data jsonb,
-    final_state jsonb,
-    error text,
-    created_at timestamptz default now(),
-    updated_at timestamptz default now()
-);
-
--- Strategy shares
-create table public.strategy_shares (
-    token text primary key,
-    thread_id text not null,
-    client_id text not null,
-    campaign_brief jsonb,
-    created_at timestamptz default now(),
-    expires_at timestamptz default (now() + interval '48 hours')
-);
-
--- Similarity search function
-create or replace function match_client_documents(
-    query_embedding vector(1536),
-    match_client_id text,
-    match_doc_type text default null,
-    match_count int default 5
-) returns table (
-    id bigint, client_id text, doc_type text,
-    source_filename text, chunk_text text,
-    chunk_index int, similarity float
-) language plpgsql stable as $$
-begin
-    return query
-    select cd.id, cd.client_id, cd.doc_type, cd.source_filename,
-           cd.chunk_text, cd.chunk_index,
-           1 - (cd.embedding <=> query_embedding) as similarity
-    from client_documents cd
-    where cd.client_id = match_client_id
-      and (match_doc_type is null or cd.doc_type = match_doc_type)
-    order by cd.embedding <=> query_embedding
-    limit match_count;
-end; $$;
-```
-
----
 
 ## Agent Prompt Design
 
@@ -272,19 +172,6 @@ Each agent follows three principles:
 
 3. **Graceful degradation** — every node wraps its core logic in try/except. On failure, it returns an `error` key in state rather than crashing the graph. The content production loop collects successful drafts and skips failed items.
 
----
-
-## What's Planned (Business Phases)
-
-**Phase 1:** Real Instagram publishing, Analytics Ingestion Agent, Creative Memory Controller
-
-**Phase 2:** Concept Studio (human-led moodboard workspace), Psychographic Hook Calibrator (CrewAI), multi-format branching per platform
-
-**Phase 3:** Performance Intelligence feedback loop, Brief Intelligence Score trend, Competitive Gap Alert
-
-**Phase 4:** Client Portal (client-facing workspace with strategy room, feedback threads, Calendly integration)
-
----
 
 ## Author
 
