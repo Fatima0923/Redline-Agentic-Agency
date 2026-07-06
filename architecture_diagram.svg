@@ -1,0 +1,183 @@
+<svg width="100%" viewBox="0 0 680 920" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Redline — Agentic Creative Ad Agency Architecture</title>
+<desc>System architecture showing LangGraph subgraphs, agents, MCP integrations, RAG system, and human approval flow</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<style>
+  text { font-family: 'Courier New', monospace; fill: #1A1A1A; }
+  .th { font-size: 13px; font-weight: 600; }
+  .ts { font-size: 11px; fill: #666; }
+  .arr { stroke: #666; stroke-width: 1; fill: none; }
+  .node-gray rect { fill: #F1EFE8; stroke: #888; }
+  .node-purple rect { fill: #EEEDFE; stroke: #7F77DD; }
+  .node-teal rect { fill: #E1F5EE; stroke: #1D9E75; }
+  .node-coral rect { fill: #FAECE7; stroke: #D85A30; }
+  .node-amber rect { fill: #FAEEDA; stroke: #BA7517; }
+  .node-purple text { fill: #3C3489; }
+  .node-teal text { fill: #085041; }
+  .node-coral text { fill: #712B13; }
+  .node-amber text { fill: #633806; }
+  .node-gray text { fill: #444; }
+</style>
+</defs>
+
+<!-- INTAKE -->
+<g class="node-gray">
+<rect x="220" y="20" width="240" height="44" rx="6" stroke-width="0.5"/>
+<text class="th" x="340" y="38" text-anchor="middle" dominant-baseline="central">Intake Agent</text>
+<text class="ts" x="340" y="54" text-anchor="middle" dominant-baseline="central">8 brief types · readiness · clarify interrupt</text>
+</g>
+
+<line x1="340" y1="64" x2="340" y2="86" class="arr" marker-end="url(#arrow)"/>
+
+<!-- HUMAN PLAN APPROVAL -->
+<g class="node-coral">
+<rect x="220" y="88" width="240" height="36" rx="6" stroke-width="0.5"/>
+<text class="th" x="340" y="106" text-anchor="middle" dominant-baseline="central">Creative Director approves plan</text>
+</g>
+
+<line x1="340" y1="124" x2="340" y2="146" class="arr" marker-end="url(#arrow)"/>
+
+<!-- SUBGRAPH A -->
+<rect x="40" y="148" width="600" height="200" rx="10" fill="none" stroke="#aaa" stroke-width="0.5" stroke-dasharray="5 3"/>
+<text class="ts" x="56" y="166">Subgraph A — Strategy</text>
+
+<!-- Research -->
+<g class="node-purple">
+<rect x="56" y="178" width="156" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="134" y="198" text-anchor="middle" dominant-baseline="central">Research Agent</text>
+<text class="ts" x="134" y="216" text-anchor="middle" dominant-baseline="central">tavily_search · MCP</text>
+</g>
+
+<line x1="212" y1="204" x2="252" y2="204" class="arr" marker-end="url(#arrow)"/>
+
+<!-- Creative Intelligence -->
+<g class="node-purple">
+<rect x="252" y="178" width="176" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="340" y="198" text-anchor="middle" dominant-baseline="central">Creative Intelligence</text>
+<text class="ts" x="340" y="216" text-anchor="middle" dominant-baseline="central">Tension · contrarian angle</text>
+</g>
+
+<line x1="428" y1="204" x2="468" y2="204" class="arr" marker-end="url(#arrow)"/>
+
+<!-- Campaign Architect -->
+<g class="node-purple">
+<rect x="468" y="178" width="156" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="546" y="198" text-anchor="middle" dominant-baseline="central">Campaign Architect</text>
+<text class="ts" x="546" y="216" text-anchor="middle" dominant-baseline="central">Arc · sequence · RAG write</text>
+</g>
+
+<!-- Converge to Strategist -->
+<line x1="134" y1="230" x2="134" y2="282" stroke="#aaa" stroke-width="0.5" fill="none"/>
+<line x1="134" y1="282" x2="340" y2="282" stroke="#aaa" stroke-width="0.5" fill="none"/>
+<line x1="546" y1="230" x2="546" y2="282" stroke="#aaa" stroke-width="0.5" fill="none"/>
+<line x1="546" y1="282" x2="340" y2="282" stroke="#aaa" stroke-width="0.5" fill="none"/>
+<line x1="340" y1="282" x2="340" y2="302" class="arr" marker-end="url(#arrow)"/>
+
+<!-- SUBGRAPH B -->
+<rect x="40" y="310" width="600" height="384" rx="10" fill="none" stroke="#aaa" stroke-width="0.5" stroke-dasharray="5 3"/>
+<text class="ts" x="56" y="328">Subgraph B — Creative</text>
+
+<!-- Strategist -->
+<g class="node-teal">
+<rect x="200" y="338" width="280" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="340" y="358" text-anchor="middle" dominant-baseline="central">Strategist Agent</text>
+<text class="ts" x="340" y="376" text-anchor="middle" dominant-baseline="central">tavily_research · MCP · RAG · competitive</text>
+</g>
+
+<line x1="340" y1="390" x2="340" y2="410" class="arr" marker-end="url(#arrow)"/>
+
+<!-- Content Production Loop -->
+<rect x="56" y="410" width="568" height="136" rx="8" fill="none" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3 2"/>
+<text class="ts" x="72" y="426">Content production loop — asyncio.gather() · N items concurrent</text>
+
+<!-- Copywriter -->
+<g class="node-teal">
+<rect x="72" y="434" width="196" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="170" y="454" text-anchor="middle" dominant-baseline="central">Copywriter Agent</text>
+<text class="ts" x="170" y="472" text-anchor="middle" dominant-baseline="central">5 formats · GPT-4o · RAG</text>
+</g>
+
+<line x1="268" y1="460" x2="296" y2="460" class="arr" marker-end="url(#arrow)"/>
+
+<!-- Critic -->
+<g class="node-teal">
+<rect x="296" y="434" width="196" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="394" y="454" text-anchor="middle" dominant-baseline="central">Critic Agent</text>
+<text class="ts" x="394" y="472" text-anchor="middle" dominant-baseline="central">Q metric · compliance gate · loop</text>
+</g>
+
+<!-- Revision loop -->
+<path d="M492 486 Q524 486 524 460 Q524 434 492 434" fill="none" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3 2" marker-end="url(#arrow)"/>
+<text class="ts" x="530" y="464">↻ revise</text>
+
+<!-- all_drafts -->
+<line x1="340" y1="546" x2="340" y2="566" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="348" y="560">all_drafts[]</text>
+
+<!-- Human Approval -->
+<g class="node-coral">
+<rect x="160" y="566" width="360" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="340" y="586" text-anchor="middle" dominant-baseline="central">Human Approval Gate</text>
+<text class="ts" x="340" y="604" text-anchor="middle" dominant-baseline="central">Slack buttons · LangGraph interrupt · SQLite checkpoint</text>
+</g>
+
+<!-- Fan out to VD and AP -->
+<line x1="240" y1="618" x2="190" y2="642" class="arr" marker-end="url(#arrow)"/>
+<line x1="440" y1="618" x2="490" y2="642" class="arr" marker-end="url(#arrow)"/>
+
+<!-- Visual Director -->
+<g class="node-teal">
+<rect x="56" y="642" width="256" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="184" y="662" text-anchor="middle" dominant-baseline="central">Visual Director</text>
+<text class="ts" x="184" y="680" text-anchor="middle" dominant-baseline="central">N directions · GPT Image 1 · RAG</text>
+</g>
+
+<!-- Asset Packager -->
+<g class="node-teal">
+<rect x="368" y="642" width="256" height="52" rx="6" stroke-width="0.5"/>
+<text class="th" x="496" y="662" text-anchor="middle" dominant-baseline="central">Asset Packager</text>
+<text class="ts" x="496" y="680" text-anchor="middle" dominant-baseline="central">46-page PDF · 7 sections · ReportLab</text>
+</g>
+
+<!-- OUTPUT -->
+<line x1="184" y1="694" x2="280" y2="724" class="arr" marker-end="url(#arrow)"/>
+<line x1="496" y1="694" x2="400" y2="724" class="arr" marker-end="url(#arrow)"/>
+
+<g class="node-gray">
+<rect x="200" y="724" width="280" height="44" rx="6" stroke-width="0.5"/>
+<text class="th" x="340" y="742" text-anchor="middle" dominant-baseline="central">Campaign Package</text>
+<text class="ts" x="340" y="758" text-anchor="middle" dominant-baseline="central">PDF · visual briefs · strategy doc · share link</text>
+</g>
+
+<!-- RAG SYSTEM -->
+<rect x="40" y="794" width="600" height="106" rx="8" fill="none" stroke="#ccc" stroke-width="0.5"/>
+<text class="ts" x="56" y="812">RAG system — Supabase pgvector · OpenAI text-embedding-3-small · 1536 dimensions · all 5 agents query</text>
+
+<g class="node-amber">
+<rect x="56" y="822" width="110" height="32" rx="4" stroke-width="0.5"/>
+<text class="th" x="111" y="838" text-anchor="middle" dominant-baseline="central">brand_voice</text>
+</g>
+<g class="node-amber">
+<rect x="178" y="822" width="80" height="32" rx="4" stroke-width="0.5"/>
+<text class="th" x="218" y="838" text-anchor="middle" dominant-baseline="central">brief</text>
+</g>
+<g class="node-amber">
+<rect x="270" y="822" width="138" height="32" rx="4" stroke-width="0.5"/>
+<text class="th" x="339" y="838" text-anchor="middle" dominant-baseline="central">campaign_brief</text>
+</g>
+<g class="node-amber">
+<rect x="420" y="822" width="148" height="32" rx="4" stroke-width="0.5"/>
+<text class="th" x="494" y="838" text-anchor="middle" dominant-baseline="central">performance_summary</text>
+</g>
+<g class="node-amber">
+<rect x="580" y="822" width="52" height="32" rx="4" stroke-width="0.5"/>
+<text class="th" x="606" y="838" text-anchor="middle" dominant-baseline="central">visual_ref</text>
+</g>
+
+<text class="ts" x="56" y="876">Graceful fallback to config defaults if no documents ingested · LangSmith traces every node</text>
+<text class="ts" x="56" y="892">DeepSeek (reasoning) · OpenAI GPT-4o (creative) · GPT Image 1 (visuals) · Slack (approval)</text>
+
+</svg>
